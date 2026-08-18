@@ -16,22 +16,9 @@ function App() {
       <Button text="Get Started" />
       <Button text="Talk to AI" />
 
-      <h2>How are you feeling?</h2>
+      
 
-      <button onClick={() => setMood("Happy")}>
-        😊 Happy
-      </button>
-
-      <button onClick={() => setMood("Anxious")}>
-        😰 Anxious
-      </button>
-
-      <button onClick={() => setMood("Calm")}>
-        😌 Calm
-      </button>
-
-      <p>Your mood: {mood}</p>
-      <MoodCheckIn />
+     <MoodCheckIn name="Khushi" />
     </>
   );
 }
