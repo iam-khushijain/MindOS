@@ -3,14 +3,31 @@ function MoodCheckIn({ name })  {
  const moods = ["Happy", "Sad", "Anxious"];
  const [thought, setThought] = useState("");
    const [mood, setMood] = useState("Not selected");
-   const [submittedThought, setSubmittedThought] = useState("");
+   const [submittedCheckIn, setSubmittedCheckIn] = useState(null);
+   const [intensity, setIntensity] = useState(0);
 function handleSubmit() {
+  if (mood === "Not selected") {
+    alert("Please select your mood.");
+    return;
+  }
+
+  if (intensity === 0) {
+    alert("Please select the intensity.");
+    return;
+  }
+
   if (thought.trim() === "") {
     alert("Please write what's on your mind first.");
     return;
   }
 
-  setSubmittedThought(thought);
+  const checkIn = {
+    mood,
+    intensity,
+    thought
+  };
+
+  setSubmittedCheckIn(checkIn);
 }
   return (
     <div>
@@ -22,6 +39,18 @@ function handleSubmit() {
   </button>
 ))}
 <p>Your mood: {mood}</p>
+<p>How intense is this feeling?</p>
+
+{[1, 2, 3, 4, 5].map((level) => (
+  <button
+    key={level}
+    onClick={() => setIntensity(level)}
+  >
+    {level}
+  </button>
+))}
+
+<p>Intensity: {intensity}/5</p>
    <textarea
   value={thought}
   onChange={(e) => setThought(e.target.value)}
@@ -30,10 +59,15 @@ function handleSubmit() {
 <button onClick={handleSubmit}>
   Submit
 </button>
-<p>Submitted: {submittedThought}</p>
-
+  {submittedCheckIn && (
+        <div>
+          <h3>Your Check-In</h3>
+          <p>Mood: {submittedCheckIn.mood}</p>
+          <p>Intensity: {submittedCheckIn.intensity}/5</p>
+          <p>Thought: {submittedCheckIn.thought}</p>
+        </div>
+      )}
     </div>
-    
   );
 }
 
